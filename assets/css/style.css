@@ -16,11 +16,11 @@
   --fg-subtle:     #71717a;
   --border:        #e4e4e7;
   --border-strong: #d4d4d8;
-  --accent:        #249400;
-  --accent-hover:  #176400;
+  --accent:        #0a66c2;
+  --accent-hover:  #004182;
   --accent-fg:     #ffffff;
-  --accent-soft:   rgba(23, 67, 9, .10);
-  --accent-line:   rgba(23, 67, 9, .26);
+  --accent-soft:   rgba(10, 102, 194, .10);
+  --accent-line:   rgba(10, 102, 194, .26);
   --scrim:         rgba(9, 9, 11, .55);
 
   --shadow-1: 0 1px 2px rgba(9, 9, 11, .05), 0 1px 3px rgba(9, 9, 11, .04);
@@ -42,7 +42,10 @@
   /* Space (4/8 rhythm) */
   --sp-1: .25rem; --sp-2: .5rem;  --sp-3: .75rem; --sp-4: 1rem;
   --sp-5: 1.5rem; --sp-6: 2rem;   --sp-7: 3rem;   --sp-8: 4rem;
-  --section-y: clamp(4.5rem, 8vw, 7.5rem);
+  /* Shared vertical rhythm: compact enough for continuous scrolling, while
+     still giving each content group room to breathe at every viewport size. */
+  --section-y: clamp(2.75rem, 4vw, 4rem);
+  --section-head-gap: clamp(1.5rem, 2.5vw, 2rem);
   --gutter: clamp(1.125rem, 4vw, 2.5rem);
   --container: 1180px;
 
@@ -73,13 +76,13 @@ html[data-theme="dark"] {
   --fg-subtle:     #8b8b93;
   --border:        #27272a;
   --border-strong: #3a3a40;
-  /* #174309 is far too dark to read on a near-black background, so dark mode
-     uses a lighter tint of the same hue (~105°) instead of the raw brand value. */
-  --accent:        #80cc66;
-  --accent-hover:  #9bd98a;
+  /* LinkedIn's lighter blue remains legible against the near-black dark-mode
+     background while retaining the same brand character. */
+  --accent:        #70b5f9;
+  --accent-hover:  #a8d4ff;
   --accent-fg:     #09090b;
-  --accent-soft:   rgba(128, 204, 102, .13);
-  --accent-line:   rgba(128, 204, 102, .34);
+  --accent-soft:   rgba(112, 181, 249, .13);
+  --accent-line:   rgba(112, 181, 249, .34);
   --scrim:         rgba(0, 0, 0, .68);
 
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .5);
@@ -464,7 +467,7 @@ html[data-theme="dark"] .icon-btn .ico--moon { display: block; }
 /* ---------- 9. Sections ---------- */
 .section { padding: var(--section-y) 0; }
 .section--alt { background: var(--bg-alt); border-block: 1px solid var(--border); }
-.section__head { max-width: 62ch; margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem); }
+.section__head { max-width: 62ch; margin-bottom: var(--section-head-gap); }
 .section__title { font-size: var(--step-3); margin-top: var(--sp-3); }
 .section__sub { margin-top: var(--sp-3); color: var(--fg-muted); font-size: var(--step-1); line-height: 1.6; }
 
@@ -473,6 +476,8 @@ html[data-theme="dark"] .icon-btn .ico--moon { display: block; }
 .about__copy p + p { margin-top: var(--sp-4); }
 .about__copy p { color: var(--fg-muted); max-width: 68ch; }
 .about__copy strong { color: var(--fg); font-weight: 600; }
+.about__interests { margin-top: var(--sp-5); }
+.about__interests h3 { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-subtle); font-weight: 600; margin-bottom: var(--sp-3); }
 .about__pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: var(--sp-5); }
 
 .about__facts {
@@ -744,6 +749,8 @@ html[data-theme="dark"] .field__error, html[data-theme="dark"] .field.has-error 
 .footer { background: var(--surface); border-top: 1px solid var(--border); padding-top: var(--sp-7); }
 .footer__inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--sp-6); padding-bottom: var(--sp-6); }
 .footer__brand p { margin-top: var(--sp-4); color: var(--fg-muted); font-size: .9375rem; max-width: 42ch; }
+.footer__brand .footer__role { color: var(--fg); font-weight: 600; }
+.footer__brand .footer__role + p { margin-top: .35rem; }
 .footer h4 { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-subtle); font-weight: 600; margin-bottom: var(--sp-4); }
 .footer ul { display: grid; gap: .55rem; }
 .footer ul a { font-size: .9375rem; color: var(--fg-muted); transition: color var(--dur-fast) var(--ease); overflow-wrap: anywhere; }

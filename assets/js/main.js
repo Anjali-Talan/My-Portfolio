@@ -194,7 +194,9 @@
     if (!nums.length) return;
 
     function render(el, value) {
-      el.textContent = (el.dataset.prefix || '') + value + (el.dataset.suffix || '');
+      var target = parseFloat(el.dataset.count);
+      var formatted = target % 1 ? Number(value).toFixed(2) : Math.round(value);
+      el.textContent = (el.dataset.prefix || '') + formatted + (el.dataset.suffix || '');
     }
     function run(el) {
       var target = parseFloat(el.dataset.count);
@@ -208,7 +210,7 @@
         if (start === null) start = ts;
         var p = Math.min((ts - start) / dur, 1);
         var eased = 1 - Math.pow(1 - p, 3);           // ease-out cubic
-        render(el, Math.round(target * eased));
+        render(el, target * eased);
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
